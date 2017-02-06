@@ -84,15 +84,18 @@ API
 			`type: 'String'`
 		`}, 'abc')</pre>
 
-**update()** - signals an UPDATE sql statement is being constructed
-  Example: `qb.update().table('TBL_A');`
+- **update()** - signals an UPDATE sql statement is being constructed
+  
+Example: `qb.update().table('TBL_A');`
 
-**delete()** - signals an DELETE sql statement is being constructed
-  Example: `qb.delete().from('TBL_A').where('ID=?', [{name: 'id', dbName: 'ID', type: 'Int'}]);`
+- **delete()** - signals an DELETE sql statement is being constructed
+  
+Example: `qb.delete().from('TBL_A').where('ID=?', [{name: 'id', dbName: 'ID', type: 'Int'}]);`
 
-**from(tableName) - denotes the table name in a SELECT or DELETE statements
+- **from(tableName) - denotes the table name in a SELECT or DELETE statements
 
-**select()** - signals an SELECT sql statement is being constructed
+- **select()** - signals an SELECT sql statement is being constructed
+  
   Example: <pre>`qb.select().from('TBL_A')
 	.field('ID', 'id')
 	.field('NAME')
@@ -104,16 +107,17 @@ API
 	.left_join('OTHER_ID', 'c', 'c.id=b.id')	
 	.limit(10).offset(0)`</pre>
 
-**field(fieldName, alias)** - specifies a filed in a SELECT statement.
+- **field(fieldName, alias)** - specifies a filed in a SELECT statement.
 
-**where(condition, parametricFieldDefinitions)** - specifies a WHERE condition in statement. Can be invoked  multiple times which will result in multiple conditions chained with a boolean AND. If you want to specify OR condition or something more elaborate do this in the first argument and provide as second argument as many parametric fields as you have specified in your filter.
+- **where(condition, parametricFieldDefinitions)** - specifies a WHERE condition in statement. Can be invoked  multiple times which will result in multiple conditions chained with a boolean AND. If you want to specify OR condition or something more elaborate do this in the first argument and provide as second argument as many parametric fields as you have specified in your filter.
+
 Example: qb.field("TEXT IS NULL OR TEXT.LENGTH()<1 OR TEXT='?'", [{name: 'text', dbName:'TEXT'}])
 
-**left_join(table, tableAlias, joinStatement, parameterizedFields)** - adds a left join statement to the query
+- **left_join(table, tableAlias, joinStatement, parameterizedFields)** - adds a left join statement to the query
 
-**createTable(tableName) - starts a CREATE TABLE statement. Table name is optional but if not specified you must call table(tableName) to ensure that it's specified before invoking toString();
+- **createTable(tableName) - starts a CREATE TABLE statement. Table name is optional but if not specified you must call table(tableName) to ensure that it's specified before invoking toString();
 
-**dropTable(tableName) - starts a DROP TABLE statement. Table name is optional but if not specified you must call table(tableName) to ensure that it's specified before invoking toString();
+- **dropTable(tableName) - starts a DROP TABLE statement. Table name is optional but if not specified you must call table(tableName) to ensure that it's specified before invoking toString();
 
-**fielDef(fieldDef)** - defines a field for a CREATE TABLE statement. That parameter must supply basic information about the field: valid database `name` string, valid database `type` string. Optionally it can supply a size, optional that can be true or false (i.e. allow NULLs or not), pk which can be true or false (i.e. is this a primary key) and defaultValue.
+- **fielDef(fieldDef)** - defines a field for a CREATE TABLE statement. That parameter must supply basic information about the field: valid database `name` string, valid database `type` string. Optionally it can supply a size, optional that can be true or false (i.e. allow NULLs or not), pk which can be true or false (i.e. is this a primary key) and defaultValue.
 The primary key statement is not used right now because setting this constraint is very database specific. 
