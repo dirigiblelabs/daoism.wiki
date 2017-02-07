@@ -1,5 +1,5 @@
-SQL Query Builder API
-Provides a fluent API for building SQL queries. The operations in the API gather the necessary parameters for a builder function for a query. It's up to you to make sure you have supplied all necessary parameters before trying to build a query.
+SQL Statements Builder API
+Provides a fluent API for building SQL statements. The operations in the API gather the necessary parameters for a builder function for a statement. It's up to you to make sure you have supplied all necessary parameters before trying to build a query.
 Builders can be redefined as appropriate.
 
 Inspired by Squel.
@@ -9,7 +9,7 @@ Getting a query builder instance:
 
 Examples:
 
-Note: A full set of examples is available at [qb_tests.js](https://github.com/dirigiblelabs/daoism/blob/master/daoism/TestCases/daoism/qb_tests.js)
+Note: A full set of examples is available at [statements_tests.js](https://github.com/dirigiblelabs/daoism/blob/master/daoism/TestCases/daoism/statements_tests.js)
 
 INSERT:
 <pre>
