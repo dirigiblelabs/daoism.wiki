@@ -1,12 +1,12 @@
 Under construction. Check back later.
 
-Description
+DAOism is a framework that enables you to focus on the minimum required to create fully functional data access objects, while it takes over the boilerplate and routines for best practices for you. Still, it takes care to allow for customizations as appropriate, so you can finally get your favorite style of dao. 
 
-DAOism is a framework mapping persistent records to application (JSON) entities to provide customizable common data operations for this entity.
+DAOism is split in several modules that work together to provide you the maximum automation, but some (e.g. daoism/statements) are quite self contained and can be used standalone in different context too.
 
 ## Modules
 ### daosim/dao
-Description
+The daoism/dao module is the central module in DAOism. It uses the rest of the modules to expose a simplified interface for minimal input to you and provide you with a fully functional DAO. 
 
 **Example**: description
 <pre>
@@ -43,14 +43,13 @@ dao.update({
     });
 dao.remove(id);
 </pre>
-How to test the example:
 
 For full description of the capabilities of the module and reference how to use it refer to [DAO wiki page](https://github.com/dirigiblelabs/daoism/wiki/1.-DAO)
 
 #### API
 * `get()`
 
-    Factory method for new HttpController instances.
+    Factory method for new DAO instances.
     - `orm` Object
 
       (**required**) An object relation mapping configuration object.
@@ -78,10 +77,17 @@ For full description of the capabilities of the module and reference how to use 
     </pre>
 
 ### daosim/orm
-Description.
+The daoism/orm module hosts the ORM class. Its role is to wrap a DAO configuration and inject utility functions such as getPrimaryKey() or getProperty(name) to enable easier use of the configuration and ultimately write code against the configuration and not hardcoded strings. 
+
+When a DAO instance is created with an orm configuration, its constructor to create an ORM object out of it using the provided orm configuration.
 
 Example
-How to test the example
+<pre>
+//using the orm configuration form the example above
+var _orm = require('doaism/orm').get(orm);
+
+console.info('This ORM dbName is ' +_orm.dbName + ' and its entity id property name is '+this.orm.getPrimaryKey().name);
+</pre>
 
 For more extensive documentation and examples refer to the [ORM wiki](https://github.com/dirigiblelabs/daoism/wiki/2.-ORM).
 
@@ -93,7 +99,9 @@ For more extensive documentation and examples refer to the [ORM wiki](https://gi
 * `get`
 
     Factory function for ORM instances.
+    - `orm` Object
 
+      The orm configuration that the produced ORM instance will wrap
 
 ### daosim/statements
 Description.
