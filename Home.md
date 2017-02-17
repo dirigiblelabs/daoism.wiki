@@ -13,7 +13,7 @@ Description
 short example</pre>
 How to test the example:
 
-For full description of the capabilities of the module and reference how to use it refer to [DAO wiki page](https://github.com/dirigiblelabs/daosim/wiki/2.-DAO)
+For full description of the capabilities of the module and reference how to use it refer to [DAO wiki page](https://github.com/dirigiblelabs/daoism/wiki/1.-DAO)
 
 #### API
 * `get()`
@@ -51,7 +51,7 @@ Description.
 Example
 How to test the example
 
-For more extensive documentation and examples refer to the [ORM wiki](https://github.com/dirigiblelabs/orm/wiki/3.-ORM).
+For more extensive documentation and examples refer to the [ORM wiki](https://github.com/dirigiblelabs/daoism/wiki/2.-ORM).
 
 #### API
 * `ORM`
@@ -69,7 +69,7 @@ Description.
 Example
 How to test the example
 
-For more extensive documentation and examples refer to the [Statements wiki](https://github.com/dirigiblelabs/orm/wiki/3.-Statements).
+For more extensive documentation and examples refer to the [Statements wiki](https://github.com/dirigiblelabs/daoism/wiki/3.-Statements).
 
 #### API
 * `Statements`
@@ -86,7 +86,7 @@ Description.
 Example
 How to test the example
 
-For more extensive documentation and examples refer to the [ORMStatements wiki](https://github.com/dirigiblelabs/orm/wiki/3.-ORMStatements).
+For more extensive documentation and examples refer to the [ORMStatements wiki](https://github.com/dirigiblelabs/daoism/wiki/4.-ORM-Statements).
 
 #### API
 * `ORMStatements`
@@ -103,7 +103,7 @@ Description.
 Example
 How to test the example
 
-For more extensive documentation and examples refer to the [Dialects wiki](https://github.com/dirigiblelabs/orm/wiki/4.-Dialects).
+For more extensive documentation and examples refer to the [Dialects wiki](https://github.com/dirigiblelabs/daoism/wiki/5.-Dialects).
 
 #### API
 * `Dialects`
