@@ -69,8 +69,7 @@
   },
   "required": [
     "dbName",
-    "properties",
-    "associationSets"
+    "properties"
   ]
 }
 <pre>
