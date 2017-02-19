@@ -1,4 +1,3 @@
-# Configuration
 **version** 1.0
 
 **status** beta
