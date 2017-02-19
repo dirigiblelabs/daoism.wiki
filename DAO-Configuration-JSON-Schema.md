@@ -22,6 +22,9 @@
           "type": {
             "type": "string"
           },
+          "id": {
+            "type": "string"
+          },
           "size": {
             "type": "integer"
           },
@@ -73,4 +76,6 @@
 <pre>
 
 A few comments that JSOn schema cannot cover:
-* association-name is in fact a string that you choose to name the association you describe an need in this entity, i.e. it is variable and not 'association-name' necessarily
+* _type_ is a valid type supported by the Database enterprise API. Note that it's the application type, not the SQL type. 
+* _size_ is required only for the type String. The concrete dialect will choose the appropriate SQL character type (VARCHAR, NVARCHAR, CLOB, etc) for the size that you specify.
+* _association-name_ is in fact a string that you choose to name the association you describe an need in this entity, i.e. it is variable and not 'association-name' necessarily
