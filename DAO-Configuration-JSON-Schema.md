@@ -72,7 +72,7 @@
     "properties"
   ]
 }
-<pre>
+</pre>
 
 A few comments that JSOn schema cannot cover:
 * _type_ is a valid type supported by the Database enterprise API. Note that it's the application type, not the SQL type. 
