@@ -86,6 +86,10 @@
 **optional**
 
 ### association Object
+* `name` String 
+
+    /**mandatory**/ An identifier for this association definition. The `ORM` method `getAssociation` will lookup association definitions based on this attribute.
+
 * `type` String 
 
     /**mandatory**/ This association multiplicity. One of `one-to-many`, `one-to-one`, `many-to-many`, `many-to-one`.
