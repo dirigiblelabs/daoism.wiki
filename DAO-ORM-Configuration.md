@@ -106,7 +106,7 @@
 
 * `joinDao` Function
 
-    /**mandatory for 'many-to-many association type**/ A factory function for the join entity (table) dao. Valid for `many-to-many` association type only.
+    /**mandatory for 'many-to-many' association type**/ A factory function for the join entity (table) dao. Valid for `many-to-many` association type only.
 
 * `defaults` Object
 
