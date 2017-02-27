@@ -112,6 +112,7 @@ var statements = require('daoism/statements').get();
 var stmnt = statements
               .builder()
               .select()
+              .field(A_TEXT)
               .from('TBL_A')
               .where('A_TEXT LIKE ?', [{name:'text', dbName: 'A_TEXT', type: 'String'}])
               .limit(10)
@@ -124,7 +125,7 @@ try{
   rs = statements.execute(stmnt, conn, params);
   if(rs){
     while(rs.next()){
-      console.info(rs.getInt(1));
+      console.info(rs.getString(1));
     }
   }
 } finally{
