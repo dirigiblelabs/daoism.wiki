@@ -10,26 +10,84 @@
 
 ### property Object
 
-* `name` String /mandatory/: the name of the entity property
-* `dbName` String /mandatory/: the name of the database record field corresponding to this entity property
-* `type` String /mandatory/: A valid type supported by the Database enterprise API. Note that it's the application type, not the SQL type.
-* `id` Boolean: true if this property is identity field (primary key of the data record), false otherwise
-* `required` Boolean: true if this property can be undefined (null in db record terms), false otherwise
-* `unique` Boolean: true if this property value must be unique in the table, false otherwise. Insert for entity with property with constraint _unique_ will fail if there is already another entity whose property has the same value.
-* `size` integer: if the type implies size (such as the character types) it can be provided with this property.  The concrete dialect will choose the appropriate SQL character type for the size that you specify.
-* `value` Function(dbValue): a transformation function that performs custom conversion from the data record field value to javacript value. Must return a valid JavaScript value for this property type. Useful e.g. for persisting dates as type long and still provisioning them as dates in the entity application model.
-* `dbValue` Function(value): a transformation function that performs custom conversion from the entity property value to the corresponding data record field value. Must return a valid database value for this property type. Useful e.g. for persisting dates as type long and still provisioning them as dates in the entity application model.
-* `allowedOps` Array of String :  The operations allowed to consider this property. Valid strings are `insert` and `update`. For example, `allowedOps: ['insert']` means that on insert of an entity this property can be assigned value and then becomes immutable, i.e. a subsequent update on this entity will not attempt to modify the property even a value has been provided.
+* `name` String 
 
-## associationSets Object
+    /**mandatory**/ The name of the entity property
+
+* `dbName` String
+
+    /**mandatory**/ The name of the database record column corresponding to this entity property
+
+* `type` String 
+
+    /**mandatory**/ A valid type supported by the Database enterprise API. Note that it's the application type, not the SQL type , i.e. 'String', 'Long', 'Int' etc.
+
+* `id` Boolean
+
+    /_optional_/ true if this property is identity field (primary key of the data record), false otherwise. 
+
+    _Default_: false
+
+* `required` Boolean
+
+    /_optional_/ true if this property can be undefined (null in db record terms), false otherwise.
+
+    _Default_: false
+
+* `unique` Boolean
+
+    /_optional_/ true if this property value must be unique in the table, false otherwise. Insert for entity with property with constraint _unique_ will fail if there is already another entity whose property has the same value.
+
+    _Default_: false
+
+* `size` integer
+
+    /_optional_/ if the type implies size (such as the character types) it can be provided with this property. The concrete dialect will choose the appropriate SQL character type for the size that you specify. The default size if none is specified with this property varies by dialects.
+
+* `value` Function(dbValue)
+
+    /_optional_/ A transformation function that performs custom conversion from the data record field value to javacript value. Must return a valid JavaScript value for this property type. Useful e.g. for persisting dates as type long and still provisioning them as dates in the entity application model. 
+
+    _Default_: The default transformation converts database record nulls to undefined in the resulting JSON object.
+
+* `dbValue` Function(value)
+
+    /_optional_/ A transformation function that performs custom conversion from the entity property value to the corresponding data record field value. Must return a valid database value for this property type. Useful e.g. for persisting dates as type long and still provisioning them as dates in the entity application model.
+    
+    _Default_: The default transformation converts JSON object undefined properties to null values in the resulting javascript data record object.
+
+* `allowedOps` Array of String
+
+    /_optional_/ The operations allowed to consider this property. Valid strings are `insert` and `update`. For example, `allowedOps: ['insert']` means that on insert of an entity this property can be assigned value and then becomes immutable, i.e. a subsequent update on this entity will not attempt to modify the property even a value has been provided.
+
+    _Default_: undefined
+
+## associationSets Array[association]
 **optional**
 
-* {association-name} association Object
-
 ### association Object
-* `associationType` String /mandatory/: This association multiplicity. One of `one-to-many`, `one-ot-one`, `many-to-many`, `many-to-one`.
-* `joinKey` String: The name of the filed in the related entity dao configuration that is used to join this entity
-* `defaults` Object: Provides the arguments for the list function used to retrieve the `many` entities with their dao. By default no arguments are provided. This property will be ignored for all types of associations but `one-to-many`. 
-* `dao` Function: A factory function for the related entity DAO instances. Valid for all but `many-to-many` associations.
-* `daoJoin` Function: A factory function for the join entity (table) dao.  Valid for `many-to-many` association type only.
-* `daoN` Function: A factory function for the N-end dao in an M-to-N (many-to-many) relations. Valid for `many-to-many` association type only
+* `type` String 
+
+    /**mandatory**/ This association multiplicity. One of `one-to-many`, `one-to-one`, `many-to-many`, `many-to-one`.
+
+* `joinKey` String 
+
+    /**mandatory**/ The name of the field in the related (target) entity dao configuration that is used to join this entity. The foreign key field in relational terms.
+
+* `key` String
+
+    _optional_ The field in this entity, on which related entities are joined. Normally, that would be the primary key of the data record but not necessarily as any other _unique_, _non-null_ field would do. For the latter cases, use `key` to specify that field.
+
+    _Default_: The primary key field in this entity.
+
+* `targetDao` Function
+
+    /**mandatory**/ A factory function for the relate (target)d entity DAO instances.
+
+* `joinDao` Function
+
+    /**mandatory for 'many-to-many association type**/ A factory function for the join entity (table) dao. Valid for `many-to-many` association type only.
+
+* `defaults` Object
+
+    _optional_ Provides the arguments for the list function used to retrieve the `many` entities with their dao. By default no arguments are provided. This property will be ignored for all types of associations but `one-to-many`. 
