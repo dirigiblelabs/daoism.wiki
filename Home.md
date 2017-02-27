@@ -77,7 +77,7 @@ For full description of the capabilities of the module and reference how to use 
     </pre>
 
 ### daosim/orm
-The daoism/orm module hosts the ORM class. Its role is to wrap a DAO configuration and inject utility functions such as getPrimaryKey() or getProperty(name) to enable easier use of the configuration and ultimately write code against the configuration and not hardcoded strings. 
+The daoism/orm module hosts the ORM class. Its role is to wrap a DAO configuration and inject utility functions such as `getPrimaryKey()` or `getProperty(name)` to enable easier use of the configuration and write maximum portable and refactoring-friendly code.
 
 When a DAO instance is created with an orm configuration, its constructor to create an ORM object out of it using the provided orm configuration.
 
@@ -104,10 +104,35 @@ For more extensive documentation and examples refer to the [ORM wiki](https://gi
       The orm configuration that the produced ORM instance will wrap
 
 ### daosim/statements
-Description.
+The daoism/statements module purpose is to aid the construction and execution of sql statements. It hosts the StatementBuilder class that provides a fluent api to construct sql queries and the Statements class that can execute them.
 
 Example
-How to test the example
+<pre>
+var statements = require('daoism/statements').get();
+var stmnt = statements
+              .builder()
+              .select()
+              .from('TBL_A')
+              .where('A_TEXT LIKE ?', [{name:'text', dbName: 'A_TEXT', type: 'String'}])
+              .limit(10)
+              .offset(0);
+var params = {};
+params['text'] = "abc";
+conn = ds.getConnection();
+var rs;
+try{
+  rs = statements.execute(stmnt, conn, params);
+  if(rs){
+    while(rs.next()){
+      console.info(rs.getInt(1));
+    }
+  }
+} finally{
+  if(rs)
+    rs.close();
+  conn.close();
+}
+</pre>
 
 For more extensive documentation and examples refer to the [Statements wiki](https://github.com/dirigiblelabs/daoism/wiki/3.-Statements).
 
@@ -121,7 +146,7 @@ For more extensive documentation and examples refer to the [Statements wiki](htt
     Factory function for Statements instances.
 
 ### daosim/ormstatements
-Description.
+The module extedns daoism/statements with pre-build queries for the standard CRUD operations
 
 Example
 How to test the example
