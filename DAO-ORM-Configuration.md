@@ -47,12 +47,32 @@
 * `value` Function(dbValue)
 
     /_optional_/ A transformation function that performs custom conversion from the data record field value to javacript value. Must return a valid JavaScript value for this property type. Useful e.g. for persisting dates as type long and still provisioning them as dates in the entity application model. 
+    Parameters:
+    - `dbValue` Object
+
+        The value of this property in the _data record JSON_ object to transform to _entity JSON_ value.
+
+    - `dataRecordEntity` Object
+
+        The data record JSON object that is being transformed to entity JSON. 
+
+    _Returns_: The transformed JSON entity value for this property.
 
     _Default_: The default transformation converts database record nulls to undefined in the resulting JSON object.
 
 * `dbValue` Function(value)
 
     /_optional_/ A transformation function that performs custom conversion from the entity property value to the corresponding data record field value. Must return a valid database value for this property type. Useful e.g. for persisting dates as type long and still provisioning them as dates in the entity application model.
+    Parameters:
+    - `value` Object
+
+        The value of this property in the _entity JSON_ object to transform to _data record_ value.
+
+    - `entity` Object
+
+        The entity JSON object that is being transformed to data record JSON. 
+
+    _Returns_: The transformed data record JSON value for this property.
     
     _Default_: The default transformation converts JSON object undefined properties to null values in the resulting javascript data record object.
 
