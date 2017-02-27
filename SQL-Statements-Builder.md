@@ -115,9 +115,9 @@ Example: qb.field("TEXT IS NULL OR TEXT.LENGTH()<1 OR TEXT='?'", [{name: 'text',
 
 - **left_join(table, tableAlias, joinStatement, parameterizedFields)** - adds a left join statement to the query
 
-- **createTable(tableName) - starts a CREATE TABLE statement. Table name is optional but if not specified you must call table(tableName) to ensure that it's specified before invoking toString();
+- **createTable(tableName)** - starts a CREATE TABLE statement. Table name is optional but if not specified you must call table(tableName) to ensure that it's specified before invoking toString();
 
-- **dropTable(tableName) - starts a DROP TABLE statement. Table name is optional but if not specified you must call table(tableName) to ensure that it's specified before invoking toString();
+- **dropTable(tableName)** - starts a DROP TABLE statement. Table name is optional but if not specified you must call table(tableName) to ensure that it's specified before invoking toString();
 
-- **fielDef(fieldDef)** - defines a field for a CREATE TABLE statement. That parameter must supply basic information about the field: valid database `name` string, valid database `type` string. Optionally it can supply a size, optional that can be true or false (i.e. allow NULLs or not), pk which can be true or false (i.e. is this a primary key) and defaultValue.
+- **fieldDef(fieldDef)** - defines a field for a CREATE TABLE statement. That parameter must supply basic information about the field: valid database `name` string, valid database `type` string. Optionally it can supply a size, optional that can be true or false (i.e. allow NULLs or not), pk which can be true or false (i.e. is this a primary key) and defaultValue.
 The primary key statement is not used right now because setting this constraint is very database specific. 
