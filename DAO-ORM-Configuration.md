@@ -109,9 +109,9 @@
     /**mandatory for 'many-to-many' association type**/ A factory function for the join entity (table) dao. Valid for `many-to-many` association type only. 
 
     **Note** The joinDao **must** feature a `listJoins` function with single parameter `settings` of type object. The function will be invoked to transitively list the target related entities. The `settings` parameter object will feature:
-    - sourceDAO DAO object : This dao object
-    - joinDAO   Object     : The dao object on which the listJoins function is invoked
-    - targetDAO DAO Object : The dao object whose record we want to refer to as target ultimately
+    - sourceDao DAO object : This dao object
+    - joinDao   Object     : The dao object on which the listJoins function is invoked
+    - targetDao DAO Object : The dao object whose record we want to refer to as target ultimately
 
 * `defaults` Object
 
