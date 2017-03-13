@@ -46,7 +46,7 @@ dao.remove(id);
 
 For full description of the capabilities of the module and reference how to use it refer to [DAO wiki page](https://github.com/dirigiblelabs/daoism/wiki/1.-DAO)
 
-#### API
+#### Module API
 * `get()`
 
     Factory method for new DAO instances.
