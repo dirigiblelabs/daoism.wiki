@@ -79,14 +79,14 @@ For full description of the capabilities of the module and reference how to use 
 ### daosim/orm
 The daoism/orm module hosts the ORM class. Its role is to wrap a DAO configuration and inject utility functions such as `getPrimaryKey()` or `getProperty(name)` to enable easier use of the configuration and write maximum portable and refactoring-friendly code.
 
-When a DAO instance is created with an orm configuration, its constructor to create an ORM object out of it using the provided orm configuration.
+When a DAO class instance is created with an orm configuration as argument, its constructor will internally 'wrap' the configuration with the functionality from the ORM class, injecting its methods in the argument object. In this way, the ORM functions are indirectly available, via its DAO handler orm.
 
 Example
 <pre>
 //using the orm configuration form the example above
 var _orm = require('doaism/orm').get(orm);
 
-console.info('This ORM dbName is ' +_orm.dbName + ' and its entity id property name is '+this.orm.getPrimaryKey().name);
+console.info('This ORM dbName is ' +_orm.dbName + ' and its entity id property name is '+_orm.getPrimaryKey().name);
 </pre>
 
 For more extensive documentation and examples refer to the [ORM wiki](https://github.com/dirigiblelabs/daoism/wiki/2.-ORM).
