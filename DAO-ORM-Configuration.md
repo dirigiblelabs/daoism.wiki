@@ -82,7 +82,7 @@
 
     _Default_: undefined
 
-## association Array[association]
+## associations Array[association]
 **optional**
 
 ### association Object
